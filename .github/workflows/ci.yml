@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Syntax + unit tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # PyYAML is the only pure-Python test dependency (Sigma/YAML parsers).
+      # weasyprint / python-snappy are optional at test time (imports are guarded).
+      - name: Install test dependencies
+        run: pip install PyYAML
+
+      - name: Shell syntax check
+        run: |
+          find . -name '*.sh' \
+            -not -path './.git/*' \
+            -not -path './runs/*' \
+            -not -path './rules/*' \
+            -print0 | xargs -0 -n1 bash -n
+
+      - name: Python byte-compile check
+        run: python3 -m compileall -q modules scripts
+
+      - name: Unit + regression tests
+        run: python3 -m unittest discover -s tests/unit -v
