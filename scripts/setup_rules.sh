@@ -294,7 +294,7 @@ if [[ $SKIP_DOWNLOADS -eq 0 ]]; then
             url="https://github.com/YARAHQ/yara-forge/releases/latest/download/yara-forge-rules-${pkg}.zip"
             bn="yara-forge-rules-${pkg}.zip"
             log_info "Downloading $bn ..."
-            curl -fsSL --max-time 300 "$url" -o "$RULES_DIR/$bn" 2>/dev/null \
+            curl -fsSL --proto '=https' --tlsv1.2 --max-time 300 "$url" -o "$RULES_DIR/$bn" 2>/dev/null \
                 && log_ok "$bn downloaded" || log_warn "$bn download failed"
             if [[ -f "$RULES_DIR/$bn" ]] && command -v unzip >/dev/null; then
                 unzip -oq "$RULES_DIR/$bn" -d "$RULES_DIR/yara-forge-$pkg" 2>/dev/null \
@@ -328,35 +328,35 @@ if [[ $SKIP_DOWNLOADS -eq 0 ]]; then
     log_step "[5/5] Downloading offline threat-intelligence bases..."
     if command -v curl >/dev/null; then
         # MITRE ATT&CK (enterprise) — full STIX JSON, compacted afterwards.
-        curl -fsSL --max-time 180 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 180 \
             "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json" \
             -o "$INTEL_DIR/mitre_attack_enterprise.json" 2>/dev/null \
             && log_ok "MITRE ATT&CK (enterprise) downloaded" \
             || log_warn "MITRE ATT&CK download failed"
 
         # CISA Known Exploited Vulnerabilities (official JSON feed).
-        curl -fsSL --max-time 120 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 120 \
             "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" \
             -o "$INTEL_DIR/cisa_kev.json" 2>/dev/null \
             && log_ok "CISA KEV downloaded" \
             || log_warn "CISA KEV download failed"
 
         # Debian Security Tracker (official JSON — package timeline + CVE).
-        curl -fsSL --max-time 180 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 180 \
             "https://security-tracker.debian.org/tracker/data/json" \
             -o "$INTEL_DIR/debian_security_tracker.json" 2>/dev/null \
             && log_ok "Debian Security Tracker downloaded" \
             || log_warn "Debian Security Tracker download failed"
 
         # Ubuntu Security Tracker (official JSON API).
-        curl -fsSL --max-time 180 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 180 \
             "https://ubuntu.com/security/cves.json" \
             -o "$INTEL_DIR/ubuntu_security_cves.json" 2>/dev/null \
             && log_ok "Ubuntu Security Tracker downloaded" \
             || log_warn "Ubuntu Security Tracker download failed"
 
         # MalwareBazaar recent SHA-256 hashes (1000.sha256).
-        curl -fsSL --max-time 120 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 120 \
             "https://mb-api.abuse.ch/downloads/1000.sha256" \
             -o "$INTEL_DIR/malwarebazaar_sha256.txt" 2>/dev/null \
             && log_ok "MalwareBazaar SHA-256 feed downloaded" \
@@ -364,19 +364,19 @@ if [[ $SKIP_DOWNLOADS -eq 0 ]]; then
 
         # ThreatFox recent IOCs (legacy unauthenticated JSON export; full exports
         # now require a free abuse.ch Auth-Key).
-        curl -fsSL --max-time 120 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 120 \
             "https://threatfox.abuse.ch/export/json/recent/" \
             -o "$INTEL_DIR/threatfox_recent.json" 2>/dev/null \
             && log_ok "ThreatFox recent IOCs downloaded" \
             || log_warn "ThreatFox download failed"
 
         # LOLRMM — Living Off the Land RMM/RAT catalog + network domains.
-        curl -fsSL --max-time 120 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 120 \
             "https://lolrmm.io/api/rmm_tools.json" \
             -o "$INTEL_DIR/lolrmm_tools.json" 2>/dev/null \
             && log_ok "LOLRMM catalog downloaded" \
             || log_warn "LOLRMM catalog download failed"
-        curl -fsSL --max-time 120 \
+        curl -fsSL --proto '=https' --tlsv1.2 --max-time 120 \
             "https://lolrmm.io/api/rmm_domains.csv" \
             -o "$INTEL_DIR/lolrmm_domains.csv" 2>/dev/null \
             && log_ok "LOLRMM domains downloaded" \

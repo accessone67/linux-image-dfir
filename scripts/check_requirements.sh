@@ -255,7 +255,7 @@ install_missing_packages() {
         log_step "INSTALLING LINUX MALWARE DETECT (maldet) from rfxn.com..."
         if command -v curl >/dev/null 2>&1; then
             TMP_MALDET="$(mktemp -d)"
-            if curl -fsSL https://www.rfxn.com/downloads/maldetect-current.tar.gz 2>/dev/null \
+            if curl -fsSL --proto '=https' --tlsv1.2 https://www.rfxn.com/downloads/maldetect-current.tar.gz 2>/dev/null \
                 | tar xz -C "$TMP_MALDET" 2>/dev/null; then
                 (cd "$TMP_MALDET"/maldetect-* && ./install.sh >/dev/null 2>&1) \
                     && log_ok "maldet installed" || log_warn "maldet install.sh failed"
