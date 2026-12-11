@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use linux-image-dfir in your research or incident response, please cite it as below."
+title: "linux-image-dfir"
+version: "1.0.0"
+date-released: "2026-12-04"
+authors:
+  - family-names: "Paide"
+    given-names: "Tambet"
+license: "Apache-2.0"
+repository-code: "https://github.com/accessone67/linux-image-dfir"
+abstract: >-
+  Automated, read-only Linux disk-image digital forensics and incident response
+  platform implementing ISO/IEC 27037:2012, ISO/IEC 27042:2015, NIST SP 800-86
+  and MITRE ATT&CK: 6-layer snapshot temporal provenance, 3-layer pre-compiled
+  YARA engine, Elastic Linux behavioral matching, SQLite artifact database and
+  executive/technical HTML + PDF reports.
+keywords:
+  - digital forensics
+  - incident response
+  - DFIR
+  - disk image
+  - read-only forensics
+  - ISO 27037
+  - NIST SP 800-86
+  - MITRE ATT&CK
+  - YARA
+  - Elastic behavioral rules
+  - chain of custody
+  - timeline
+  - IOC extraction
+  - STIX
+  - MISP
+  - Sigma

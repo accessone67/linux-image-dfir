@@ -1,0 +1,49 @@
+# ==============================================================================
+# linux-image-dfir — Docker Compose orchestration
+# Author: Tambet Paide
+# ==============================================================================
+name: linux-image-dfir
+services:
+  dfir:
+    build: .
+    image: linux-image-dfir:1.0.0
+    # privileged: required for kernel `losetup --read-only` and
+    # `mount -o ro,noexec,nosuid,nodev` inside the container.
+    privileged: true
+    environment:
+      - TZ=UTC
+      - LC_ALL=C
+      # Passed through from the host WITHOUT hardcoding values.
+      - VT_API_KEY=${VT_API_KEY:-}
+      - OTX_API_KEY=${OTX_API_KEY:-}
+      - MISP_URL=${MISP_URL:-}
+      - MISP_API_KEY=${MISP_API_KEY:-}
+    volumes:
+      # Read-only bind mount: enforces ISO/IEC 27037 at the container boundary.
+      - ./evidence:/evidence:ro
+      - ./runs:/opt/linux-image-dfir/runs
+      - ./rules:/opt/linux-image-dfir/rules
+      - clamav_db:/var/lib/clamav
+    # Example analysis run:
+    #   docker compose run --rm dfir /evidence/disk.iso --case-id CASE-2026-004 \
+    #       --examiner "Tambet Paide" --examiner-email "you@example.ee"
+    # Example verification run:
+    #   docker compose run --rm dfir verify runs/CASE-2026-004_*
+    # Note: Plaso runs on the host (container omits Docker CLI); pass --skip-plaso in container mode.
+
+  # Optional one-shot service to prepare rule/intel volumes before offline
+  # analysis. Run:  docker compose --profile setup run --rm setup-rules
+  setup-rules:
+    build: .
+    image: linux-image-dfir:1.0.0
+    profiles: ["setup"]
+    environment:
+      - TZ=UTC
+      - LC_ALL=C
+    volumes:
+      - ./rules:/opt/linux-image-dfir/rules
+      - clamav_db:/var/lib/clamav
+    entrypoint: ["/opt/linux-image-dfir/scripts/docker-entrypoint.sh", "setup-rules"]
+
+volumes:
+  clamav_db:

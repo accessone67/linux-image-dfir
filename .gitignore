@@ -1,0 +1,79 @@
+# -----------------------------------------------------------------------------
+# DFIR Toolkit — git ignore rules
+# -----------------------------------------------------------------------------
+
+# ---- Run outputs (per-case directories and logs) ---------------------------
+runs/
+run_full_forensics_*.log
+forensic_audit_v4_*/
+# Root-level stray run outputs only (example/DFIR_REPORT.html is a committed sample)
+/DFIR_REPORT.html
+/FINAL_SUMMARY.txt
+/TRIAGE_SUMMARY.txt
+/FINDINGS_INDEX.txt
+/findings_index.json
+/ioc_summary.json
+/evidence_manifest.sha512
+
+# ---- Local configuration (may contain secrets — never commit) --------------
+config.local.conf
+secrets.local.conf
+config/config.local.conf
+config/secrets.local.conf
+
+# ---- Environment / secret files -------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Evidence images and sealed artifacts (never commit) -------------------
+evidence/
+*.iso
+*.img
+*.E01
+*.e01
+*.qcow2
+*.vmdk
+*.vdi
+*.vhd
+*.vhd*
+*.tsr
+*.asice
+
+# ---- Downloaded YARA community rules (large, not source) -------------------
+rules/*
+# Keep the small offline-first MITRE ATT&CK lookup table (source, not a download).
+!rules/intel/
+rules/intel/*
+!rules/intel/mitre_attack_compact.json
+
+# ---- Python caches / build artifacts ---------------------------------------
+__pycache__/
+__pycache__*/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.whl
+.venv/
+venv/
+
+# ---- Test / tooling caches -------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ---- Logs ------------------------------------------------------------------
+*.log
+
+# ---- Editors / OS -----------------------------------------------------------
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

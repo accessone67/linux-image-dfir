@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-image-dfir"
+version = "1.0.0"
+description = "Automated, read-only Linux disk-image DFIR platform (ISO/IEC 27037, NIST SP 800-86, MITRE ATT&CK)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [
+    { name = "Tambet Paide" },
+]
+keywords = [
+    "digital-forensics", "incident-response", "dfir", "disk-image", "read-only",
+    "iso27037", "nist-sp800-86", "mitre-attack", "yara", "elastic", "stix",
+    "misp", "sigma", "chain-of-custody", "timeline", "ioc",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/accessone67/linux-image-dfir"
+Repository = "https://github.com/accessone67/linux-image-dfir"
+Documentation = "https://github.com/accessone67/linux-image-dfir/blob/master/README.md"
+
+[tool.setuptools]
+packages = []

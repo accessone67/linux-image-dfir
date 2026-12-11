@@ -1,0 +1,46 @@
+# =============================================================================
+# DFIR Toolkit — configuration template
+# -----------------------------------------------------------------------------
+# Copy this file to config/config.conf and fill in your own values.
+# config/config.conf, config/config.local.conf and config/secrets.local.conf
+# are git-ignored (they may contain sensitive data).
+#
+# Prefer environment variables over storing secrets here:
+#   export VT_API_KEY=...   export OTX_API_KEY=...
+# =============================================================================
+
+# Examiner / analyst identity (prompted interactively if left empty)
+examiner=
+examiner_email=
+
+# Case / investigation defaults (prompted interactively if left empty)
+case_id=
+evidence_id=
+
+# Organization slug used in report filenames (lowercase, no spaces)
+org_slug=dfir
+
+# -----------------------------------------------------------------------------
+# API keys (OPTIONAL)
+# -----------------------------------------------------------------------------
+
+# VirusTotal API key — enables hash lookup and, with --vt-upload, upload.
+# Where to get: https://www.virustotal.com/gui/my-apikey
+# vt_api_key=
+
+# AlienVault OTX API key — enables OTX threat-intel lookups.
+# Where to get: https://otx.alienvault.com/api
+# otx_api_key=
+
+# MISP server URL — the MISP instance you push IOCs to (optional).
+# Use your own instance, e.g. https://misp.example.com
+# misp_url=
+
+# MISP API key — authenticates the IOC push to the MISP instance above.
+# Where to get: your MISP instance → Administration → Add Auth Key
+#               (MISP web UI: https://<misp-host>/auth_keys/index)
+# misp_api_key=
+
+# Optional LUKS keyfile path — used when analyzing a LUKS-encrypted image.
+# This is a file path (not an API key); point it at your keyfile.
+# luks_keyfile=

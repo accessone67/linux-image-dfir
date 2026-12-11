@@ -1,0 +1,10 @@
+# DFIR Toolkit v1.0.0 — Python dependencies
+# Install:  python3 -m pip install -r requirements.txt
+#
+# Runtime (report generation, MS Teams LevelDB/Snappy, Sigma/YAML, offline SBOM)
+weasyprint>=61
+python-snappy>=0.7
+PyYAML>=6.0
+
+# Development / test
+pytest>=8.0

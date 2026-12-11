@@ -1,0 +1,46 @@
+linux-image-dfir — Linux Image DFIR Toolkit
+Copyright 2026 Tambet Paide
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+This product invokes the following open-source tools as separate processes.
+They are NOT redistributed in this repository and are not part of the
+linux-image-dfir source tree. Each is used under its own license:
+
+- The Sleuth Kit (TSK) — https://github.com/sleuthkit/sleuthkit — CPL-1.0
+- YARA — https://github.com/VirusTotal/yara — BSD-3-Clause
+- ClamAV — https://github.com/Cisco-Talos/clamav — GPL-2.0-only
+- Plaso/log2timeline — https://github.com/log2timeline/plaso — Apache-2.0
+- Volatility 3 — https://github.com/volatilityfoundation/volatility3 — Volatility Software License 1.0
+- WeasyPrint — https://github.com/Kozea/WeasyPrint — BSD-3-Clause
+
+-------------------------------------------------------------------------------
+Downloaded YARA rule sets
+-------------------------------------------------------------------------------
+
+The following community rule sets are downloaded at install/run time by
+scripts/setup_rules.sh (into the git-ignored `rules/` directory). They are
+NOT committed to, or redistributed as part of, this repository. Each is used
+under its own license:
+
+- Neo23x0 signature-base — https://github.com/Neo23x0/signature-base — Detection Rule License 1.1
+- YARA-Forge — https://github.com/YARAHQ/yara-forge — GPL-3.0
+- ReversingLabs YARA rules — https://github.com/reversinglabs/reversinglabs-yara-rules — MIT
+- Elastic protections-artifacts — https://github.com/elastic/protections-artifacts — Elastic License 2.0
+
+This NOTICE file is for informational purposes only and does not modify the
+License or any third-party license.
