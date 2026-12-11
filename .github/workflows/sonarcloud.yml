@@ -21,7 +21,7 @@ jobs:
 
       - name: Run tests and generate coverage report
         run: |
-          pip install "coverage>=7" PyYAML
+          pip install --only-binary :all: "coverage==7.18.0" "PyYAML==6.0.4"
           coverage run --source=modules -m unittest discover -s tests/unit
           coverage xml -o coverage.xml
 
