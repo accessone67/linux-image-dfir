@@ -18,6 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+
+      - name: Run tests and generate coverage report
+        run: |
+          pip install "coverage>=7" PyYAML
+          coverage run --source=modules -m unittest discover -s tests/unit
+          coverage xml -o coverage.xml
+
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
