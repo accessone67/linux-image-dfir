@@ -10,6 +10,7 @@ import hashlib
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -42,8 +43,8 @@ from compare_snapshots import (  # noqa: E402
 
 class TestVerifySnapshotTimestamp(unittest.TestCase):
     def test_ts_iso_utc(self):
-        self.assertEqual(_ts("2026-12-06T10:18:50Z"), _ts("2026-12-06T10:18:50Z"))
-        self.assertGreater(_ts("2026-12-06T10:18:50Z"), 0)
+        expected = datetime(2026, 12, 6, 10, 18, 50, tzinfo=timezone.utc).timestamp()
+        self.assertEqual(_ts("2026-12-06T10:18:50Z"), expected)
 
     def test_ts_space_separated(self):
         self.assertEqual(_ts("2026-12-06 10:18:50"), _ts("2026-12-06T10:18:50"))
